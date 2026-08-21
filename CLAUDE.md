@@ -16,16 +16,17 @@ clear, guided path.
   (`https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`),
   using an API key the user enters themselves at runtime in the app UI. Uses Gemini's
   `contents` + `systemInstruction` request format (not a `messages`/`system` shape), with
-  the key passed via the `x-goog-api-key` header. Currently targets `gemini-2.5-flash`
+  the key passed via the `x-goog-api-key` header. Currently targets `gemini-3.6-flash`
   (Gemini's genuinely free tier, no billing account required) — re-check
   [ai.google.dev](https://ai.google.dev) for the current recommended free-tier model name
   and request/response format before assuming this is still accurate, since Google
-  renames/retires models over time. Prefer a mature, well-established model over a
-  just-launched one for this project: a brand-new model (e.g. one released in the last
-  few weeks) can have unstable rollout, regional gating, or free-tier availability that
-  doesn't match its own docs yet — we hit exactly this with `gemini-3.7-flash` (a week-old
-  release at the time) returning 5xx errors even with a valid key, and had to fall back to
-  the long-stable `gemini-2.5-flash`.
+  retires and renames models over time in both directions: a just-launched model can be
+  unstable (`gemini-3.7-flash` returned 5xx errors with a valid key when it was only a
+  week old), and an established model can get cut off from new users with no warning
+  (`gemini-2.5-flash` started rejecting new users mid-project, with Google's own error
+  message naming `gemini-3.6-flash` as the replacement). When the API itself returns an
+  error naming a specific replacement model, trust that over any doc page or web search —
+  it's the most current, authoritative signal available.
   - Store the key in React state only (in-memory). Never persist it to localStorage,
     sessionStorage, cookies, or any file. Never hardcode a key anywhere in the repo.
   - Handle missing/invalid key and rate-limit errors gracefully in the UI.

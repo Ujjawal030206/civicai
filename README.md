@@ -25,7 +25,7 @@ grounded rather than invented.
 
 - **React + Vite + Tailwind CSS** — fully static site, no backend, no database.
 - **AI calls go straight from the browser to the Google Gemini API**
-  (`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent`),
+  (`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent`),
   using the `x-goog-api-key` header. There is no server in between — your API key and your
   conversation go directly to Google. This model is on Gemini's genuinely free tier (no
   billing account required), which is why the app was moved from Anthropic to Gemini.
