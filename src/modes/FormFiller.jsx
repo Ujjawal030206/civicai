@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Header from '../components/Header'
 import ChatShell from '../components/ChatShell'
 import FormPreview from '../components/FormPreview'
-import { sendMessage, ApiError } from '../lib/anthropic'
+import { sendMessage, ApiError } from '../lib/gemini'
 import { buildRtiFormFillerPrompt, buildConsumerFormFillerPrompt } from '../lib/systemPrompts'
 import { RTI_FORM_SCHEMA, CONSUMER_FORM_SCHEMA, parseFormReply } from '../lib/formSchemas'
 

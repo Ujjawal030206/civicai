@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { sendMessage, ApiError } from './anthropic'
+import { sendMessage, ApiError } from './gemini'
 
 export function useChat({ apiKey, system }) {
   const [messages, setMessages] = useState([]) // { role, content }

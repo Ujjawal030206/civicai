@@ -12,16 +12,21 @@ clear, guided path.
 ## Architecture (non-negotiable constraints)
 - **Stack:** React + Vite + Tailwind CSS
 - **No backend.** Fully static site. Do not scaffold a server, database, or API routes.
-- **AI calls:** Made directly from the browser to the Anthropic Messages API
-  (`https://api.anthropic.com/v1/messages`), using an API key the user enters themselves
-  at runtime in the app UI.
+- **AI calls:** Made directly from the browser to the Google Gemini API
+  (`https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`),
+  using an API key the user enters themselves at runtime in the app UI. Uses Gemini's
+  `contents` + `systemInstruction` request format (not a `messages`/`system` shape), with
+  the key passed via the `x-goog-api-key` header. Currently targets `gemini-3.7-flash`
+  (Gemini's genuinely free tier, no billing account required) — re-check
+  [ai.google.dev](https://ai.google.dev) for the current recommended free-tier model name
+  and request/response format before assuming this is still accurate, since Google
+  renames/retires models over time.
   - Store the key in React state only (in-memory). Never persist it to localStorage,
     sessionStorage, cookies, or any file. Never hardcode a key anywhere in the repo.
-  - Browser-based direct calls to the Anthropic API require the
-    `anthropic-dangerous-direct-browser-access: true` header — research current Anthropic
-    API docs for the exact correct implementation and CORS handling before building this,
-    since this detail may have changed.
   - Handle missing/invalid key and rate-limit errors gracefully in the UI.
+  - Because free-tier Gemini prompts may be used by Google to improve their models, show a
+    short, visible warning next to the API key input telling users not to enter real
+    personal or identifying details.
 - **Deployment:** GitHub Pages, set up and pushed via the `gh` CLI (assume `gh auth login`
   has already been completed by the user before you start).
 

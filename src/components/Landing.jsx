@@ -48,14 +48,14 @@ export default function Landing({ apiKey, setApiKey, onSelectMode }) {
         <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm mb-8">
           <ApiKeyBar apiKey={apiKey} setApiKey={setApiKey} />
           <p className="mt-2 text-xs text-slate-400">
-            Get a key at{' '}
+            Get a free key at{' '}
             <a
-              href="https://console.anthropic.com/settings/keys"
+              href="https://aistudio.google.com/app/apikey"
               target="_blank"
               rel="noreferrer"
               className="underline hover:text-slate-600"
             >
-              console.anthropic.com
+              aistudio.google.com
             </a>
             . You can also add it later inside any mode.
           </p>

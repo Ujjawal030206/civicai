@@ -24,13 +24,16 @@ grounded rather than invented.
 ## Architecture
 
 - **React + Vite + Tailwind CSS** — fully static site, no backend, no database.
-- **AI calls go straight from the browser to the Anthropic Messages API**
-  (`https://api.anthropic.com/v1/messages`) using the
-  `anthropic-dangerous-direct-browser-access: true` header. There is no server in
-  between — your API key and your conversation go directly to Anthropic.
+- **AI calls go straight from the browser to the Google Gemini API**
+  (`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.7-flash:generateContent`),
+  using the `x-goog-api-key` header. There is no server in between — your API key and your
+  conversation go directly to Google. This model is on Gemini's genuinely free tier (no
+  billing account required), which is why the app was moved from Anthropic to Gemini.
 - **The API key lives only in React state** for the current browser session. It is never
   written to localStorage, sessionStorage, cookies, or any file, and it is never
-  hardcoded anywhere in this repo.
+  hardcoded anywhere in this repo. Because free-tier Gemini usage may be used by Google to
+  improve their models, the app displays a visible warning next to the key input asking
+  users not to enter real personal or identifying details.
 - **Knowledge base is embedded at build time** — condensed, curated reference material
   (RTI Act 2005, Consumer Protection Act 2019, Model Tenancy Act basics, general
   workplace-rights basics, and a representative set of central government scheme
@@ -46,7 +49,7 @@ src/
   components/   shared UI (landing page, header, chat shell, API key input, form preview)
   modes/        one component per agent mode
   knowledge/    embedded legal / scheme reference text, per source
-  lib/          Anthropic API client, system-prompt builders, form-parsing helpers
+  lib/          Gemini API client, system-prompt builders, form-parsing helpers
 ```
 
 ## Running locally
@@ -56,9 +59,10 @@ npm install
 npm run dev
 ```
 
-Open the printed local URL, paste an Anthropic API key (get one at
-[console.anthropic.com](https://console.anthropic.com/settings/keys)) into the field on
-the landing page or inside any mode, and try any of the four modes.
+Open the printed local URL, paste a free Gemini API key (get one at
+[aistudio.google.com](https://aistudio.google.com/app/apikey), no billing account
+required) into the field on the landing page or inside any mode, and try any of the four
+modes.
 
 ```bash
 npm run build   # production build to dist/
